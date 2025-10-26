@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Immersive 3D Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.86/build/spline-viewer.js"></script>
+
+  <style>
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    /* CSS for the 3D Viewer to fill the background and hide the logo */
+    .spline-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      /* Send to the back, behind the text content */
+      z-index: 0; 
+    }
+
+    spline-viewer {
+      width: 100%;
+      height: 100%;
+      display: block;
+      /* Scale up to hide the Spline logo usually found in the corner */
+      transform: scale(1.1); 
+      pointer-events: auto; /* Allow interaction with the scene */
+    }
+  </style>
+</head>
+<body class="text-white h-screen flex items-center justify-start relative overflow-hidden ">
+
+  <div class="z-10 w-full max-w-2xl px-8 ml-16">
+    <div id="text-content">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 text-cyan-400 leading-tight">
+        Interactive 3D Experiences
+      </h1>
+      <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+        I craft dynamic, immersive 3D environments that respond to user interaction — blending art, code, and motion in the browser.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <button class="px-6 py-3 bg-cyan-600 hover:bg-cyan-700 rounded-lg font-medium transition-colors text-white" aria-label="View Portfolio Projects">
+          View Projects
+        </button>
+        <button class="px-6 py-3 border border-cyan-500 hover:bg-cyan-900/20 rounded-lg font-medium transition-colors text-cyan-400" aria-label="Contact the developer">
+          Contact Me
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="spline-wrapper">
+    <spline-viewer url="https://prod.spline.design/PHXjrbvY32uoY7ox/scene.splinecode"></spline-viewer>
+  </div>
+
+  <div class="absolute inset-0 bg-gradient-to-r from-gray-950/20 via-transparent to-transparent pointer-events-none z-10"></div>
+
+  <script>
+    // GSAP Animation on Load (Slide in from the left)
+    document.addEventListener('DOMContentLoaded', () => {
+      gsap.fromTo('#text-content',
+        { opacity: 0, x: -50 }, // Start state
+        {
+          opacity: 1,
+          x: 0, // End state
+          duration: 1.2,
+          ease: 'expo.out',
+          delay: 0.3
+        }
+      );
+    });
+  </script>
+</body>
+</html>
